@@ -1,0 +1,64 @@
+internal_controller:
+  # URL of the remote VLA inference endpoint.
+  endpoint_url: "http://localhost:8000/api/process"
+  instruction: "Pick up the pan"
+  data_key: "fractal20220817_data"
+  # Each inference call returns `chunk_size` actions, one per slot.
+  chunk_size: 8
+  # Observation keys uploaded as multipart files to the endpoint. Each entry
+  # must match one of the `observations` names below.
+  image_keys: ["external_image", "wrist_image"]
+  request_timeout: 5.0
+
+# Topics
+traj_cmd_topic: "/cmd_trajectory"
+reset_pose_topic: "/cmd_pose_reset"
+gripper_cmd_topic: "/gripper/joint_commands"
+last_cmd_pose_topic: "/last_cmd_pose"
+chunk_done_topic: "/chunk_done"
+
+# Services
+reset_service: "/reset_controller"
+start_service: "/start_controller"
+
+frequency: 30
+device: "cpu"
+
+# Per-step translation safety cap (m). Translation rotation is left alone.
+max_translation_step: 0.05
+# How fresh /last_cmd_pose must be to be used as the integration anchor
+# instead of the measured EE pose (seconds).
+anchor_max_age: 0.5
+
+# End-effector workspace box. Each chunk waypoint position is clipped here.
+workspace_box:
+  x_min: 0.3
+  x_max: 0.8
+  y_min: -0.3
+  y_max: 0.3
+  z_min: 0.01
+  z_max: 0.5
+
+# Pose sent on /reset_controller (handled by the tracker as a single-target).
+reset_pose:
+  frame_id: "panda_link0"
+  position: [0.476, 0.040, 0.15]
+  orientation: [-0.675, 0.737, 0.0, 0.0]
+
+observations:
+  - name: "joint_states"
+    topic: "/joint_states"
+    type: "JointState"
+    interpolation_type: "latest"
+  - name: "ee_pose"
+    topic: "/cartesian_impedance_example_controller/measured_pose"
+    type: "PoseStamped"
+    interpolation_type: "latest"
+  - name: "external_image"
+    topic: "/camera/color/image_raw"
+    type: "Image"
+    interpolation_type: "latest"
+  - name: "wrist_image"
+    topic: "/wrist_camera/color/image_raw"
+    type: "Image"
+    interpolation_type: "latest"

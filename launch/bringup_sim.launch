@@ -1,0 +1,15 @@
+<launch>
+
+  <!-- Start Hand Sim-->
+  <arg name="dynaarm_states_topic" default="/dynaarm_states"/>
+
+  <!-- Dummy publisher for now-->
+  <node pkg="pycontroller_template" type="dummy_publisher.py" name="dummy_publisher" output="screen">
+    <remap from="~joint_states" to="$(arg dynaarm_states_topic)"/>
+  </node>
+
+  <include file="$(find pycontroller_template)/launch/controller_standalone.launch">
+    <arg name="dynaarm_states_topic" value="$(arg dynaarm_states_topic)"/>
+  </include>
+
+</launch>

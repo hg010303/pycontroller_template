@@ -1,0 +1,9 @@
+numpy
+pillow
+requests
+scipy
+
+# For scripts/bag_to_lerobot.py only (conversion step). Heavy; install on the
+# machine that runs the conversion, not necessarily on the robot.
+# lerobot
+# opencv-python

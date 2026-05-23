@@ -1,0 +1,7 @@
+<launch>
+
+  <node pkg="narrate" type="robot_state_estimator_node.py" name="state_estimator" output="screen">
+    <rosparam command="load" file="$(find narrate)/config/state_estimator.yaml" />
+  </node>
+
+</launch>

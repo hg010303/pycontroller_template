@@ -1,0 +1,15 @@
+# Directory in which one sub-folder is created per episode.
+output_dir: "/tmp/pycontroller_episodes"
+
+# How long to wait for `rosbag record` to flush before sending SIGTERM.
+rosbag_finalize_timeout: 10.0
+
+# Topics captured into the rosbag. The EE pose is recovered offline from /tf
+# (which makes the recording independent of any specific Cartesian controller).
+record_topics:
+  - /camera/color/image_raw
+  - /wrist_camera/color/image_raw
+  - /joint_states
+  - /gripper/joint_commands
+  - /tf
+  - /tf_static

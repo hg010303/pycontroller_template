@@ -1,0 +1,9 @@
+<launch>
+  <arg name="dynaarm_states_topic" default= "dynaarm_states" />
+  <!-- Parse webcam feed to mano model-->
+  <node pkg="pycontroller_template" type="controller_node.py" name="controller_node" output="screen">
+    <rosparam command="load" file="$(find pycontroller_template)/config/controller_params.yaml" />
+    <remap from="~dynaarm_joint_states" to="$(arg dynaarm_states_topic)"/>
+  </node>
+
+</launch>

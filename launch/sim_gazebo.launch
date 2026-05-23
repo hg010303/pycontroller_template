@@ -1,0 +1,31 @@
+<?xml version="1.0"?>
+<!--
+  Stands up the Franka Panda in Gazebo with the modified
+  cartesian_impedance_example_controller, then publishes a small sinusoidal
+  EE-frame delta on /cartesian_impedance_example_controller/equilibrium_delta_eef
+  so the end-effector wiggles in its own X / yaw axes. Useful for smoke-testing
+  the new delta input added to the impedance controller.
+
+    roslaunch pycontroller_template sim_gazebo.launch
+-->
+<launch>
+  <arg name="rviz"     default="true"  doc="Launch RViz alongside Gazebo."/>
+  <arg name="headless" default="false" doc="If true, hide the Gazebo GUI."/>
+
+  <include file="$(find franka_gazebo)/launch/panda.launch">
+    <arg name="controller" value="cartesian_impedance_example_controller"/>
+    <arg name="rviz"       value="$(arg rviz)"/>
+    <arg name="headless"   value="$(arg headless)"/>
+  </include>
+
+  <node pkg="pycontroller_template" type="dummy_eef_mover.py"
+        name="dummy_eef_mover" output="screen">
+    <param name="delta_topic"
+           value="/cartesian_impedance_example_controller/equilibrium_delta_eef"/>
+    <param name="rate"          value="20.0"/>
+    <param name="cycle_period"  value="6.0"/>
+    <param name="amplitude_lin" value="0.04"/>
+    <param name="amplitude_rot" value="0.3"/>
+    <param name="start_delay"   value="5.0"/>
+  </node>
+</launch>

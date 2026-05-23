@@ -1,0 +1,6 @@
+string task           # language instruction for this episode
+string episode_id     # optional; auto-generated from timestamp when empty
+---
+bool success
+string message
+string bag_path
